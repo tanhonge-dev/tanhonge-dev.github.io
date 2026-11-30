@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tan Hong E · Application Engineer</title>
+<meta name="description" content="Tan Hong E — Application Engineer in Kuala Lumpur. API & partner integrations, cruise reservation systems, POS and e-Invoice implementation.">
+<meta property="og:title" content="Tan Hong E · Application Engineer">
+<meta property="og:description" content="API & partner integrations, UAT, system implementation and enterprise application support in Kuala Lumpur.">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: editorial one-pager — split hero with portrait, a request/response "status" strip, then sections on a 12-col grid */
+:root {
+  --bg: #f5f6f4;
+  --paper: #ffffff;
+  --ink: #101820;
+  --ink-2: #3d4852;
+  --muted: #6b7680;
+  --line: #dfe3e1;
+  --accent: #0e7c66;      /* sea green — cruise + "200 OK" */
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f1ec;
+  --warn: #b5541c;
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1317; --paper: #141c21; --ink: #eef2f0; --ink-2: #c3ccd0; --muted: #8e9aa1; --line: #253038;
+    --accent: #3cc7a4; --accent-ink: #062019; --accent-soft: #123129; --warn: #e88a55; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 19px; letter-spacing: -.3px; text-decoration: none; }
+.brand span { color: var(--accent); }
+.links { display: flex; gap: 22px; font-size: 14px; }
+.links a { text-decoration: none; color: var(--ink-2); }
+.links a:hover { color: var(--accent); }
+@media (max-width: 760px) { .links { display: none; } }
+
+/* hero */
+.hero { padding-block: 64px 40px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; color: var(--accent); letter-spacing: .4px; display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 7.2vw, 84px); line-height: .98; letter-spacing: -2px; margin: 18px 0 18px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: clamp(17px, 2vw, 19px); color: var(--ink-2); max-width: 36em; margin: 0 0 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; font-family: inherit; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portrait { position: relative; justify-self: end; width: 100%; max-width: 400px; }
+.portrait img { height: auto; border-radius: 22px; aspect-ratio: 4/5; object-fit: cover; object-position: top; width: 100%; background: #dfe8e5; }
+.badge { position: absolute; left: -18px; bottom: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13px; box-shadow: 0 10px 30px rgba(10, 30, 25, .12); max-width: 78%; }
+.badge b { display: block; font-size: 14px; }
+.badge small { color: var(--muted); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+  .portrait { max-width: 340px; }
+  .badge { left: 12px; }
+}
+
+/* status strip */
+.strip { background: var(--ink); color: var(--bg); }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+.stat { padding: 22px 20px; border-left: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .k { font-family: var(--f-display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.stat .v { font-size: 13px; opacity: .75; }
+.stat code { font-family: var(--f-mono); font-size: 12px; color: #7fe3c6; }
+@media (max-width: 760px) { .strip .wrap { grid-template-columns: repeat(2, minmax(0,1fr)); } .stat:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+/* sections */
+section { padding-block: 80px 8px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -1px; line-height: 1.05; margin: 0; text-wrap: balance; }
+.sec-head p { color: var(--muted); margin: 0; max-width: 34em; }
+.label { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.about p { margin: 0 0 14px; color: var(--ink-2); font-size: 17px; }
+.video { position: relative; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: #000; border: 1px solid var(--line); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.skill { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.skill h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.skill p { margin: 0; color: var(--muted); font-size: 14px; }
+.skill .n { font-family: var(--f-mono); font-size: 12px; color: var(--accent); }
+.tools { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tool { font-family: var(--f-mono); font-size: 13px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); }
+.tool.x { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.legend { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 860px) { .skills { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
+
+/* timeline */
+.tl { border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.when { font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.when .co { display: block; font-family: var(--f-body); font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.job h3 { margin: 0; font-family: var(--f-display); font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+.job .sub { color: var(--accent); font-size: 14px; font-weight: 500; margin-top: 2px; }
+.job ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); }
+.job li { margin: 5px 0; }
+.now { font-family: var(--f-mono); font-size: 11px; background: var(--accent); color: var(--accent-ink); padding: 2px 8px; border-radius: 999px; vertical-align: 4px; margin-left: 8px; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { font-size: 12.5px; background: var(--accent-soft); color: var(--ink); padding: 3px 10px; border-radius: 999px; }
+@media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 8px; } }
+
+/* projects */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.proj { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.proj .ph { aspect-ratio: 16/9; overflow: hidden; background: var(--accent-soft); }
+.proj .ph img { width: 100%; height: 100%; object-fit: cover; }
+.proj .ph.text { display: grid; place-items: center; padding: 24px; }
+.proj .ph.text pre { margin: 0; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; color: var(--ink-2); white-space: pre-wrap; }
+.proj .body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.proj h3 { margin: 0; font-family: var(--f-display); font-size: 21px; letter-spacing: -.3px; line-height: 1.2; }
+.proj .ctx { font-size: 13px; color: var(--muted); font-family: var(--f-mono); }
+.proj p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.par { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 4px 12px; font-size: 14px; margin-top: 4px; }
+.par dt { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); padding-top: 2px; }
+.par dd { margin: 0; color: var(--ink-2); }
+details { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: " +"; }
+details[open] summary::after { content: " –"; }
+details ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 860px) { .projects { grid-template-columns: 1fr; } }
+
+/* field work gallery */
+.gal { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; }
+.gal figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: var(--line); }
+.gal img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+.gal figure.wide { grid-column: span 2; }
+.gal figure.wide img { aspect-ratio: auto; height: 100%; }
+.gal figcaption { position: absolute; left: 8px; bottom: 8px; font-size: 12px; background: rgba(10,16,20,.72); color: #fff; padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 860px) { .gal { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 520px) { .gal { grid-template-columns: repeat(2, minmax(0,1fr)); } .gal figure.wide { grid-column: span 2; } }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.edu .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+.edu h3 { margin: 6px 0 4px; font-size: 17px; line-height: 1.35; }
+.edu p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .edu { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { margin-top: 90px; background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(28px, 6vw, 64px); display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; align-items: end; }
+.contact h2 { color: var(--bg); }
+.contact p { opacity: .78; margin: 14px 0 0; }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.row span { font-size: 15px; overflow-wrap: anywhere; min-width: 0; }
+.row small { display: block; font-family: var(--f-mono); font-size: 11px; opacity: .6; text-transform: uppercase; letter-spacing: 1px; }
+.row button, .row a.go { flex: none; font: 600 13px var(--f-body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; text-decoration: none; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Tan Hong E<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="assets/Tan-Hong-E-Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <span class="eyebrow">Application Engineer · Kuala Lumpur</span>
+    <h1>I keep systems <em>talking</em> to each other.</h1>
+    <p class="lede">I'm Tan Hong E, an Application Engineer at StarDream Cruises Malaysia. I look after partner API integrations for a cruise reservation system: onboarding travel agencies, running UAT, and fixing booking issues before customers notice. Before that I spent three years deploying and supporting POS, e-Invoice and medical systems for retail and healthcare clients.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/hong-e-tan-1611a72a5/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="assets/Tan-Hong-E-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <img src="assets/portrait.jpg" alt="Portrait of Tan Hong E" width="900" height="1200">
+    <div class="badge"><b>Currently</b>Application Engineer, StarDream Cruises<br><small>API &amp; Integration Support · since Aug 2026</small></div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><div class="k">3+ yrs</div><div class="v">enterprise application &amp; system support</div></div>
+    <div class="stat"><div class="k">3 APIs</div><div class="v"><code>OTA XML</code> · <code>B2B</code> · <code>GraphQL</code></div></div>
+    <div class="stat"><div class="k">LHDN</div><div class="v">e-Invoice integration &amp; client onboarding</div></div>
+    <div class="stat"><div class="k">ZUS · Isetan</div><div class="v">plus Billion, Sri Ternak &amp; optical retail clients</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2><span class="label">Integration · Implementation · Support</span></div>
+    <div class="about">
+      <div>
+        <p>Application Engineer with hands-on experience in API and partner integrations (OTA XML, B2B and GraphQL), cruise reservation systems, AI medical systems, retail management systems (RMS) and cloud database migration.</p>
+        <p>I'm strongest where business, users and developers meet: reading a requirement, finding the root cause of a failure, and turning it into a fix the developer can act on. I've done that remotely within SLA and on-site during go-lives, from POS rollouts in optical stores to the launch of the Isetan Malaysia app.</p>
+        <p>Lately I build my own tools as well: an API test console, a booking check script, and AI agents that automate testing and investigations.</p>
+      </div>
+      <div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fgZari2Iaa0?rel=0" title="LHDN Malaysia e-Invoice integration and POS deployment" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="video-cap">Specialising in retail POS deployment and LHDN Malaysia e-Invoice integration.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>What I do</h2><p>Six things I'm called in for, and the tools I use to do them.</p></div>
+    <div class="skills">
+      <div class="skill"><h3>API &amp; partner integration</h3><p>OTA XML, B2B and GraphQL APIs. Partner onboarding, credentials, whitelisting and UAT before go-live.</p></div>
+      <div class="skill"><h3>System implementation &amp; deployment</h3><p>POS and e-Invoice rollouts, configured to match how the business actually works.</p></div>
+      <div class="skill"><h3>Troubleshooting &amp; root cause analysis</h3><p>From OTP failures to 404s and validation errors: reproduce it, find the cause, document it.</p></div>
+      <div class="skill"><h3>Testing &amp; QA</h3><p>API and performance testing with Postman and K6, UAT, and clear defect reports with evidence.</p></div>
+      <div class="skill"><h3>On-site support &amp; training</h3><p>Go-live support, user training sessions, SOPs and training documentation.</p></div>
+      <div class="skill"><h3>Incident &amp; service management</h3><p>Ticket handling in Remedy and ServiceNow, SLA tracking, network and connectivity diagnostics.</p></div>
+    </div>
+    <div class="tools" aria-label="Tools">
+      <span class="tool x">Postman</span><span class="tool">K6</span><span class="tool x">GraphQL</span><span class="tool x">OTA XML</span><span class="tool x">ServiceNow</span><span class="tool x">BMC Remedy</span><span class="tool">JDE EnterpriseOne</span><span class="tool">Coupa</span><span class="tool x">LHDN e-Invoice</span><span class="tool">SQL / database restore</span><span class="tool">Networking</span><span class="tool x">AI agents</span><span class="tool">HTML · PHP · Angular</span>
+    </div>
+    <div class="legend">Outlined in green: tools I use daily.</div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><p>Six roles across travel, healthcare, retail and enterprise IT.</p></div>
+    <div class="tl">
+      <div class="job">
+        <div class="when">AUG 2026 – PRESENT<span class="co">StarDream Cruises Malaysia</span></div>
+        <div>
+          <h3>Application Engineer <span class="now">Now</span></h3>
+          <div class="sub">API &amp; Integration Support · Cruise Reservation System</div>
+          <ul>
+            <li>Support partner integrations across OTA XML, B2B and GraphQL APIs, and investigate and fix booking issues.</li>
+            <li>Onboard travel agency partners end to end: account setup, credentials, whitelisting and UAT testing.</li>
+            <li>Review partners' API implementations and run UAT tests to confirm the findings before go-live.</li>
+            <li>Test the customer self-service portal, and document defects with clear steps and evidence.</li>
+            <li>Handle post-booking operations (add-ons, excursions, payments) by following a standard runbook.</li>
+            <li>Built internal tools (an API test console and a booking check script), and use AI agents to automate testing and investigations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">DEC 2024 – JUL 2026<span class="co">Vitop Malaysia</span></div>
+        <div>
+          <h3>Application Support</h3>
+          <ul>
+            <li>Supported AI medical systems, ensuring high uptime and minimal disruption.</li>
+            <li>Troubleshot system, integration and database issues within SLA, including database restores and connection problems.</li>
+            <li>Managed RMS operations, system configuration, and deployment.</li>
+            <li>Took part in the LHDN e-Invoice integration project, coordinating with LHDN and internal developers to ensure compliance and a successful rollout.</li>
+            <li>Wrote e-Invoice training materials and SOPs for clients, and ran service visits and user training.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">OCT 2023 – DEC 2024<span class="co">World Portal Sdn Bhd</span></div>
+        <div>
+          <h3>System Consultant</h3>
+          <ul>
+            <li>Supported POS &amp; loyalty systems, API testing (Postman, K6), and B2B clients.</li>
+            <li>Handled clients including ZUS Coffee, Billion, Isetan and Sri Ternak.</li>
+            <li>Involved in the SDLC and launch of the Isetan Malaysia app, including testing and deployment support.</li>
+            <li>Provided on-site support during go-live, resolving OTP and registration issues in real time.</li>
+            <li>Ran client training sessions and collaborated with developers to fix bugs and improve performance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">AUG 2023 – OCT 2023<span class="co">Lenovo PCCW Solutions</span></div>
+        <div>
+          <h3>Service Desk Analyst</h3>
+          <ul>
+            <li>Managed Level 1 incident handling using the BMC Remedy ticketing system.</li>
+            <li>Resolved technical faults and maintained detailed incident logs.</li>
+            <li>Created standardised training documentation for departmental onboarding.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">FEB 2023 – JUL 2023<span class="co">Edwards Lifesciences</span></div>
+        <div>
+          <h3>IT Support Level 2 (Intern)</h3>
+          <ul>
+            <li>Provided Level 2 troubleshooting for software and system stability.</li>
+            <li>Managed user permissions and data integrity via JDE, ServiceNow, and Coupa.</li>
+            <li>Delivered technical support within a regulated medical-device enterprise.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">AUG 2021 – DEC 2021<span class="co">Lexi Global Sdn Bhd</span></div>
+        <div>
+          <h3>Web Development Intern</h3>
+          <ul>
+            <li>Built web application features with Angular and PHP for a platform connecting designers and clients.</li>
+            <li>Worked with customers and the design team to turn requirements into working pages.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Selected projects</h2><p>Problem, what I did, and what changed.</p></div>
+    <div class="projects">
+      <article class="proj">
+        <div class="ph"><img src="assets/einvoice-training-1.jpg" alt="Running an e-Invoice training session for clients" loading="lazy"></div>
+        <div class="body">
+          <span class="ctx">Vitop Malaysia · LHDN e-Invoice</span>
+          <h3>E-Invoice implementation</h3>
+          <p>Brought clients into compliance with Malaysia's LHDN e-Invoice rules, working between the business, the developers and the authority.</p>
+          <dl class="par">
+            <dt>Problem</dt><dd>Clients didn't know the submission rules, and their POS/back-end systems hit validation errors.</dd>
+            <dt>Action</dt><dd>Turned LHDN requirements into implementation steps, configured submission, fixed errors, onboarded clients.</dd>
+            <dt>Result</dt><dd>Multiple clients live on e-Invoice with fewer submission errors.</dd>
+          </dl>
+          <details><summary>Details</summary><ul>
+            <li>Coordinated with internal developers on the integration.</li>
+            <li>Diagnosed and resolved submission and validation errors.</li>
+            <li>Ran training sessions and wrote SOPs for client staff.</li>
+          </ul></details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="ph"><img src="assets/pos-optical.jpg" alt="On-site POS deployment at an optical retail store" loading="lazy" style="object-position: center 30%"></div>
+        <div class="body">
+          <span class="ctx">Optical retail · On-site</span>
+          <h3>POS system deployment</h3>
+          <p>Deployed and configured a complete POS system in a live optical store, with minimal downtime during business hours.</p>
+          <dl class="par">
+            <dt>Problem</dt><dd>A new POS had to work with the store's devices, network and daily workflow from day one.</dd>
+            <dt>Action</dt><dd>Installed the system, connected printer, scanner and terminal, set up the network, trained staff on site.</dd>
+            <dt>Result</dt><dd>Smooth go-live, fewer operational errors, faster transactions.</dd>
+          </dl>
+          <details><summary>Details</summary><ul>
+            <li>Configured system settings to match the store's workflow.</li>
+            <li>Troubleshot hardware and connectivity issues during deployment.</li>
+          </ul></details>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="ph text"><pre>POST /register        → 200
+POST /otp/verify      → <b style="color:var(--warn)">timeout</b>
+retry · escalate · patch
+POST /otp/verify      → 200 ✓</pre></div>
+        <div class="body">
+          <span class="ctx">World Portal · Mobile app launch</span>
+          <h3>Isetan Malaysia app launch</h3>
+          <p>Front-line technical support on site while the Isetan app went live under heavy launch traffic.</p>
+          <dl class="par">
+            <dt>Problem</dt><dd>OTP delivery failures, login and activation errors, and delays under peak traffic.</dd>
+            <dt>Action</dt><dd>Helped users register on the spot, diagnosed OTP and login issues live, escalated root causes to developers.</dd>
+            <dt>Result</dt><dd>Higher registration success and a smoother rollout.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="ph text"><pre>GET /b2b/orders       → <b style="color:var(--warn)">404</b>
+check access · logs · routing
+GET /b2b/orders       → 200 ✓
+orders flowing again</pre></div>
+        <div class="body">
+          <span class="ctx">World Portal · B2B portal</span>
+          <h3>ZUS Coffee B2B ordering system</h3>
+          <p>Kept a business-critical ordering portal running for ZUS Coffee's B2B users.</p>
+          <dl class="par">
+            <dt>Problem</dt><dd>404 pages, access failures and onboarding problems were interrupting daily orders.</dd>
+            <dt>Action</dt><dd>Diagnosed access errors, set up user accounts, escalated root causes to the dev team.</dd>
+            <dt>Result</dt><dd>Fewer ordering disruptions and better access for users.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="field">
+    <div class="sec-head"><h2>In the field</h2><p>Training, network setup and hardware support at client sites.</p></div>
+    <div class="gal">
+      <figure class="wide"><img src="assets/einvoice-training-2.jpg" alt="Client training session" loading="lazy"><figcaption>Client training</figcaption></figure>
+      <figure><img src="assets/network-1.jpg" alt="Router and network setup at a client site" loading="lazy"><figcaption>Network setup</figcaption></figure>
+      <figure><img src="assets/network-2.jpg" alt="Workstation setup" loading="lazy"><figcaption>Workstation</figcaption></figure>
+      <figure><img src="assets/network-3.jpg" alt="Clinic system setup" loading="lazy"><figcaption>Clinic system</figcaption></figure>
+      <figure><img src="assets/hardware-1.jpg" alt="Diagnostic workstation" loading="lazy"><figcaption>Hardware</figcaption></figure>
+      <figure><img src="assets/hardware-3.jpg" alt="Device and laptop setup" loading="lazy"><figcaption>Device setup</figcaption></figure>
+      <figure><img src="assets/hardware-5.jpg" alt="Medical imaging software running" loading="lazy"><figcaption>Imaging software</figcaption></figure>
+      <figure class="wide"><img src="assets/hardware-2.jpg" alt="Retinal imaging device connected to workstation" loading="lazy"><figcaption>Medical device support</figcaption></figure>
+      <figure><img src="assets/hardware-4.jpg" alt="Label printer repair" loading="lazy"><figcaption>Printer</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>Education</h2></div>
+    <div class="edu">
+      <div class="card"><span class="label">2021 – 2023 · TARUMT</span><h3>Bachelor of Information Technology (Honours) in Information Security</h3><p>CGPA 3.17</p></div>
+      <div class="card"><span class="label">2019 – 2021 · TARUC</span><h3>Diploma in Science (Internet Technology)</h3><p>CGPA 3.34</p></div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Open to conversations about application engineering, integration and system implementation roles in Kuala Lumpur.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><span><small>Email</small><span id="email">hongetan0919@gmail.com</span></span><button type="button" data-copy="email">Copy</button></div>
+      <div class="row"><span><small>Phone / WhatsApp</small><span id="phone">+60 18-575 7919</span></span><button type="button" data-copy="phone">Copy</button></div>
+      <div class="row"><span><small>LinkedIn</small>hong-e-tan-1611a72a5</span><a class="go" href="https://www.linkedin.com/in/hong-e-tan-1611a72a5/" target="_blank" rel="noopener">Open</a></div>
+    </div>
+  </div>
+
+  <footer><span>© 2026 Tan Hong E · Kuala Lumpur, Malaysia</span><span>Updated December 2026</span></footer>
+</main>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).textContent.trim();
+    var ok = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+});
+</script>
+</body>
+</html>
